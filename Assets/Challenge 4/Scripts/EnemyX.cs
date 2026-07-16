@@ -7,10 +7,14 @@ public class EnemyX : MonoBehaviour
     public float speed;
     private Rigidbody enemyRb;
     private GameObject playerGoal;
+    private SpawnManagerX SpawnManagerScript;
 
     // Start is called before the first frame update
     void Start()
     {
+        SpawnManagerScript = GameObject.Find("Spawn Manager").GetComponent<SpawnManagerX>();
+        speed = speed + (2 * SpawnManagerScript.waveCount);
+        playerGoal = GameObject.FindWithTag("PlayerGoal");
         enemyRb = GetComponent<Rigidbody>();
     }
 
