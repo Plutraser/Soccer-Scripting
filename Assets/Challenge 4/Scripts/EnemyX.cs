@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyX : MonoBehaviour
 {
-    public float speed;
+    public float Speed;
     private Rigidbody enemyRb;
     private GameObject playerGoal;
     private SpawnManagerX SpawnManagerScript;
@@ -13,7 +13,7 @@ public class EnemyX : MonoBehaviour
     void Start()
     {
         SpawnManagerScript = GameObject.Find("Spawn Manager").GetComponent<SpawnManagerX>();
-        speed = speed + (2 * SpawnManagerScript.waveCount);
+        Speed = Speed + (2 * SpawnManagerScript.WaveCount);
         playerGoal = GameObject.FindWithTag("PlayerGoal");
         enemyRb = GetComponent<Rigidbody>();
     }
@@ -23,7 +23,7 @@ public class EnemyX : MonoBehaviour
     {
         // Set enemy direction towards player goal and move there
         Vector3 lookDirection = (playerGoal.transform.position - transform.position).normalized;
-        enemyRb.AddForce(lookDirection * speed * Time.deltaTime);
+        enemyRb.AddForce(lookDirection * Speed * Time.deltaTime);
 
     }
 

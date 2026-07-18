@@ -4,27 +4,27 @@ using UnityEngine;
 
 public class SpawnManagerX : MonoBehaviour
 {
-    public GameObject enemyPrefab;
-    public GameObject powerupPrefab;
+    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject powerupPrefab;
 
     private float spawnRangeX = 10;
     private float spawnZMin = 15; // set min spawn Z
     private float spawnZMax = 25; // set max spawn Z
 
-    public int enemyCount;
-    public int waveCount = 1;
+    public int EnemyCount;
+    public int WaveCount = 1;
 
 
-    public GameObject player; 
+    [SerializeField] private GameObject player; 
 
     // Update is called once per frame
     void Update()
     {
-        enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+        EnemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
 
-        if (enemyCount == 0)
+        if (EnemyCount == 0)
         {
-            SpawnEnemyWave(waveCount);
+            SpawnEnemyWave(WaveCount);
         }
 
     }
@@ -49,12 +49,12 @@ public class SpawnManagerX : MonoBehaviour
         }
 
         // Spawn number of enemy balls based on wave number
-        for (int i = 0; i < waveCount; i++)
+        for (int i = 0; i < WaveCount; i++)
         {
             Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
         }
 
-        waveCount++;
+        WaveCount++;
         ResetPlayerPosition(); // put player back at start
 
     }

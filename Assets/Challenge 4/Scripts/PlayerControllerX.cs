@@ -5,13 +5,16 @@ using UnityEngine.InputSystem;
 
 public class PlayerControllerX : MonoBehaviour
 {
+    private bool isBoosted;
     private Rigidbody playerRb;
     private float speed = 500;
+    private float boostSpeed = 20;
     private GameObject focalPoint;
 
-    public bool hasPowerup;
-    public GameObject powerupIndicator;
-    public int powerUpDuration = 5;
+    public ParticleSystem Smoke_Particle;
+    public bool HasPowerup;
+    public GameObject PowerupIndicator;
+    public int PowerUpDuration = 5;
 
     private float normalStrength = 10; // how hard to hit enemy without powerup
     private float powerupStrength = 25; // how hard to hit enemy with powerup
@@ -41,8 +44,21 @@ public class PlayerControllerX : MonoBehaviour
         playerRb.AddForce(focalPoint.transform.forward * verticalInput * speed * Time.deltaTime); 
 
         // Set powerup indicator position to beneath player
-        powerupIndicator.transform.position = transform.position + new Vector3(0, -0.6f, 0);
+        PowerupIndicator.transform.position = transform.position + new Vector3(0, -0.6f, 0);
 
+        if (Input.GetButtonDown("Boost"))
+        {
+            isBoosted = true;
+        }
+
+    }
+
+    void FixedUpdate()
+    {
+        if (isBoosted)
+        {
+            SpeedBoost();
+        }
     }
 
     // If Player collides with powerup, activate powerup
@@ -51,17 +67,18 @@ public class PlayerControllerX : MonoBehaviour
         if (other.gameObject.CompareTag("Powerup"))
         {
             Destroy(other.gameObject);
-            hasPowerup = true;
-            powerupIndicator.SetActive(true);
+            HasPowerup = true;
+            PowerupIndicator.SetActive(true);
+            StartCoroutine(PowerupCooldown());
         }
     }
 
     // Coroutine to count down powerup duration
     IEnumerator PowerupCooldown()
     {
-        yield return new WaitForSeconds(powerUpDuration);
-        hasPowerup = false;
-        powerupIndicator.SetActive(false);
+        yield return new WaitForSeconds(PowerUpDuration);
+        HasPowerup = false;
+        PowerupIndicator.SetActive(false);
     }
 
     // If Player collides with enemy
@@ -72,7 +89,7 @@ public class PlayerControllerX : MonoBehaviour
             Rigidbody enemyRigidbody = other.gameObject.GetComponent<Rigidbody>();
             Vector3 awayFromPlayer = other.gameObject.transform.position -transform.position; 
            
-            if (hasPowerup) // if have powerup hit enemy with powerup force
+            if (HasPowerup) // if have powerup hit enemy with powerup force
             {
                 enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
             }
@@ -83,6 +100,15 @@ public class PlayerControllerX : MonoBehaviour
 
 
         }
+    }
+    /// <summary>
+    /// Provides the player a boost in speed in a direction.
+    /// </summary>
+    private void SpeedBoost()
+    {
+        playerRb.AddForce(focalPoint.transform.forward * boostSpeed , ForceMode.Impulse);
+        Smoke_Particle.Play();
+        isBoosted = false;
     }
 
 

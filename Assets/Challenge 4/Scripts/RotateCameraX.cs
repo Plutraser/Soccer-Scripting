@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class RotateCameraX : MonoBehaviour
 {
     private float speed = 200;
-    public GameObject player;
+    [SerializeField] private GameObject player;
     private InputSystem_Actions controls;
 
     void Awake()
